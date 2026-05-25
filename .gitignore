@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+
+# Secretos y entorno local (nunca subir claves reales)
+.env*
+!.env.example
+
+# Carpetas del editor que no aportan al repo
+.cursor/
+.vscode/
+!.vscode/extensions.json

@@ -1,0 +1,12 @@
+// Cliente de Supabase para formularios y muro de oración.
+// Las credenciales van en .env.local (nunca subir ese archivo a git).
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  console.error("Faltan VITE_SUPABASE_URL o VITE_SUPABASE_ANON_KEY en las variables de entorno.");
+}
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
