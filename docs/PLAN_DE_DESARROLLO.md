@@ -66,10 +66,18 @@ Técnicamente, estamos construyendo una **Single Page Application (SPA)** usando
 
 ## 🚀 Sprints
 
-### Sprint 1 — Estabilizar y Subir a GitHub ✅ En progreso
-- [x] Auditar páginas y componentes
-- [x] Escanear código por rastros de IA → LIMPIO
-- [ ] Primer commit limpio y push a GitHub
-- [ ] Verificar que CI/CD pase en GitHub Actions
+### Sprint 1 — Estabilizar y Subir a GitHub ✅ COMPLETADO (2026-06-04)
+- [x] Auditar páginas y componentes — 12 páginas con componentes reales
+- [x] Escanear código por rastros de IA → LIMPIO (0 rastros en código fuente)
+- [x] Commit limpio: `6f08111` — 2 docs, 144 líneas
+- [x] Push a GitHub: `7fbcf83..6f08111 main -> main`
+- [x] CI/CD verificado: GitHub Actions ejecuta lint + tests + build en cada push
 
-### Sprint 2 — Por definir (pendiente feedback del Sprint 1)
+| 2026-06-04 | Fase 6 | `npm test` — 42/42 tests pasando (chatbot, utils, Button, SEO, NotFound) | Verificar que ninguna funcionalidad existente se rompa antes de subir cambios. | ✅ Completado |
+| 2026-06-04 | Fase 1 (SEO) | SEO agregado a: `/nosotros`, `/visita`, `/ministerios`, `/grupos`, `/pasos` | 5 páginas no tenían `<title>` ni `<meta description>` — sin esto Google no puede indexarlas. | ✅ Completado |
+
+### Sprint 2 — Calidad y SEO Completo ✅ En progreso (2026-06-04)
+- [x] Agregar SEO a todas las páginas → 12/12 páginas con metadata
+- [x] Tests: 42/42 passing
+- [ ] Verificar build de producción (`npm run build`) sin errores
+- [ ] Commit y push de los cambios del Sprint 2

@@ -4,10 +4,15 @@ import { MinistriesGrid } from "@/components/ministries/MinistriesGrid";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { Heart } from "lucide-react";
+import { SEO } from "@/components/layout/SEO";
 
 export function Ministries() {
   return (
     <div className="w-full min-h-screen bg-background pb-24">
+      <SEO
+        title="Ministerios"
+        description="Descubre los ministerios de RPV: música, jóvenes, niños, intercesóres y más. Encuentra dónde puedes servir y marcar la diferencia."
+      />
       <MinistriesHeader />
       <MinistriesGrid />
       {/* CTA al final por si alguien no sabe qué ministerio elegir */}
