@@ -67,7 +67,7 @@
     "typescript": "~5.8.2",
     "vite": "^6.2.0",
     "vite-plugin-pwa": "^1.2.0",
-    "vitest": "^4.1.5",
+    "vitest": "^4.1.9",
     "workbox-window": "^7.4.0"
   }
 }
