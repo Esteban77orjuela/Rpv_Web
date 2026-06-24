@@ -25,6 +25,12 @@ jobs:
       
     - name: TypeScript Compile Check
       run: npm run lint
+
+    - name: ESLint
+      run: npm run lint:eslint
+
+    - name: Check Formatting
+      run: npm run format:check
       
     - name: Run Unit Tests
       run: npm test

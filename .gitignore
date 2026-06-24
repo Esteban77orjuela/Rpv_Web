@@ -5,6 +5,7 @@ coverage/
 .DS_Store
 Thumbs.db
 *.log
+*.tsbuildinfo
 
 # Secretos y entorno local (nunca subir claves reales)
 .env*
@@ -12,5 +13,11 @@ Thumbs.db
 
 # Carpetas del editor que no aportan al repo
 .cursor/
+.idea/
 .vscode/
 !.vscode/extensions.json
+
+# Cache y archivos temporales
+.eslintcache
+.turbo/
+*.tsbuildinfo

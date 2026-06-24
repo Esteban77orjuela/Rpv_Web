@@ -13,6 +13,14 @@ export interface Sermon {
   videoUrl?: string; // opcional por si luego enlazamos al video de YouTube
 }
 
+export interface PrayerRequest {
+  id: string;
+  name?: string;
+  content: string;
+  created_at: string;
+  status?: string;
+}
+
 export interface ChurchEvent {
   id: string;
   title: string;

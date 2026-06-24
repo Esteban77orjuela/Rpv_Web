@@ -1,14 +1,12 @@
 // Sección RPV Kids en la página de visita
-import { motion } from "motion/react";
-import { Link } from "react-router-dom";
-import { Baby, Shield, Smile } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { motion } from 'motion/react';
+import { Baby, Shield, Smile } from 'lucide-react';
 
 export function KidsMinistry() {
   const features = [
-    { icon: <Baby size={24} />, label: "Bebés hasta 12 años" },
-    { icon: <Shield size={24} />, label: "Ambiente 100% seguro" },
-    { icon: <Smile size={24} />, label: "Maestros capacitados" },
+    { icon: <Baby size={24} />, label: 'Bebés hasta 12 años' },
+    { icon: <Shield size={24} />, label: 'Ambiente 100% seguro' },
+    { icon: <Smile size={24} />, label: 'Maestros capacitados' },
   ];
 
   return (
@@ -45,7 +43,10 @@ export function KidsMinistry() {
               Ministerio de Niños
             </h2>
             <p className="text-muted-foreground leading-relaxed mb-10">
-              En <strong className="text-foreground">RPV Kids</strong> los niños no solo "esperan" mientras sus padres están en el servicio — ellos tienen su propia experiencia de adoración y enseñanza bíblica diseñada especialmente para su edad. ¡Un lugar donde los niños aman ir!
+              En <strong className="text-foreground">RPV Kids</strong> los niños no solo "esperan"
+              mientras sus padres están en el servicio — ellos tienen su propia experiencia de
+              adoración y enseñanza bíblica diseñada especialmente para su edad. ¡Un lugar donde los
+              niños aman ir!
             </p>
 
             <div className="space-y-4 mb-10">
@@ -62,7 +63,8 @@ export function KidsMinistry() {
             <div className="p-6 bg-background border border-border rounded-xl">
               <p className="text-sm font-bold text-foreground mb-1">⏰ Check-in disponible</p>
               <p className="text-muted-foreground text-sm">
-                30 minutos antes de cada servicio dominical. El área de check-in está ubicada en la entrada principal.
+                30 minutos antes de cada servicio dominical. El área de check-in está ubicada en la
+                entrada principal.
               </p>
             </div>
           </motion.div>

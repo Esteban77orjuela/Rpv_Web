@@ -1,42 +1,56 @@
 // Chat flotante (esquina inferior). Respuestas en lib/chatbotEngine.ts, no es ChatGPT
-import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { MessageSquare, X, Send, Bot, MapPin, Clock, Heart, HandCoins } from "lucide-react";
-import DOMPurify from "dompurify";
+import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  MessageSquare,
+  X,
+  Send,
+  Bot,
+  MapPin,
+  Clock,
+  Heart,
+  HandCoins,
+  type LucideIcon,
+} from 'lucide-react';
+import DOMPurify from 'dompurify';
 
 type Message = {
   id: string;
   text: string;
-  sender: "bot" | "user";
+  sender: 'bot' | 'user';
 };
 
 type QuickReply = {
   label: string;
   keyword: string;
-  icon: any;
+  icon: LucideIcon;
 };
 
 // Botones que envían una palabra clave al motor (como si el usuario la escribiera)
 const QUICK_REPLIES: QuickReply[] = [
-  { label: "Horarios", keyword: "horarios", icon: Clock },
-  { label: "Ubicación", keyword: "dirección", icon: MapPin },
-  { label: "Pedir Oración", keyword: "oración", icon: Heart },
-  { label: "Dar", keyword: "donaciones", icon: HandCoins },
+  { label: 'Horarios', keyword: 'horarios', icon: Clock },
+  { label: 'Ubicación', keyword: 'dirección', icon: MapPin },
+  { label: 'Pedir Oración', keyword: 'oración', icon: Heart },
+  { label: 'Dar', keyword: 'donaciones', icon: HandCoins },
 ];
 
-import { getBotResponse } from "@/lib/chatbotEngine";
+import { getBotResponse } from '@/lib/chatbotEngine';
 
 export function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { id: "1", text: "¡Hola! Soy el asistente virtual de RPV. ¿En qué puedo apoyarte hoy?", sender: "bot" }
+    {
+      id: '1',
+      text: '¡Hola! Soy el asistente virtual de RPV. ¿En qué puedo apoyarte hoy?',
+      sender: 'bot',
+    },
   ]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   useEffect(() => {
@@ -49,15 +63,18 @@ export function Chatbot() {
     const cleanText = DOMPurify.sanitize(text.trim(), { ALLOWED_TAGS: [] });
     if (!cleanText) return;
 
-    const userMessage = { id: Date.now().toString(), text: cleanText, sender: "user" as const };
+    const userMessage = { id: Date.now().toString(), text: cleanText, sender: 'user' as const };
     setMessages((prev) => [...prev, userMessage]);
-    setInput("");
+    setInput('');
     setIsTyping(true);
 
     // Pequeña pausa para simular que "escribe" (solo UX, no hay llamada a servidor)
     setTimeout(() => {
       const responseText = getBotResponse(userMessage.text);
-      setMessages((prev) => [...prev, { id: Date.now().toString(), text: responseText, sender: "bot" }]);
+      setMessages((prev) => [
+        ...prev,
+        { id: Date.now().toString(), text: responseText, sender: 'bot' },
+      ]);
       setIsTyping(false);
     }, 1000);
   };
@@ -95,7 +112,7 @@ export function Chatbot() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 50, scale: 0.9, transformOrigin: "bottom right" }}
+            initial={{ opacity: 0, y: 50, scale: 0.9, transformOrigin: 'bottom right' }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
             className="fixed bottom-6 right-6 z-50 w-[380px] sm:w-[420px] h-[600px] bg-background border border-border shadow-2xl rounded-[32px] flex flex-col overflow-hidden"
@@ -107,10 +124,14 @@ export function Chatbot() {
                   <Bot size={24} className="text-accent-foreground -rotate-3" />
                 </div>
                 <div>
-                  <h3 className="font-display font-black uppercase tracking-tight text-base leading-tight">Asistente RPV</h3>
+                  <h3 className="font-display font-black uppercase tracking-tight text-base leading-tight">
+                    Asistente RPV
+                  </h3>
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-[10px] font-bold uppercase tracking-wider opacity-60">En línea</span>
+                    <span className="text-[10px] font-bold uppercase tracking-wider opacity-60">
+                      En línea
+                    </span>
                   </div>
                 </div>
               </div>
@@ -125,15 +146,18 @@ export function Chatbot() {
             <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-muted/5">
               {messages.map((msg) => (
                 <motion.div
-                  initial={{ opacity: 0, x: msg.sender === "user" ? 20 : -20 }}
+                  initial={{ opacity: 0, x: msg.sender === 'user' ? 20 : -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   key={msg.id}
-                  className={`flex ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
+                  className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
-                  <div className={`max-w-[85%] p-4 rounded-2xl shadow-sm text-sm leading-relaxed ${msg.sender === "user"
-                    ? "bg-accent text-accent-foreground rounded-tr-none font-medium"
-                    : "bg-background border border-border rounded-tl-none text-foreground"
-                    }`}>
+                  <div
+                    className={`max-w-[85%] p-4 rounded-2xl shadow-sm text-sm leading-relaxed ${
+                      msg.sender === 'user'
+                        ? 'bg-accent text-accent-foreground rounded-tr-none font-medium'
+                        : 'bg-background border border-border rounded-tl-none text-foreground'
+                    }`}
+                  >
                     {msg.text}
                   </div>
                 </motion.div>
@@ -142,9 +166,21 @@ export function Chatbot() {
               {isTyping && (
                 <div className="flex justify-start">
                   <div className="bg-background border border-border p-4 rounded-2xl rounded-tl-none flex gap-1.5 items-center">
-                    <motion.div className="w-1.5 h-1.5 bg-accent rounded-full" animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1, delay: 0 }} />
-                    <motion.div className="w-1.5 h-1.5 bg-accent rounded-full" animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1, delay: 0.2 }} />
-                    <motion.div className="w-1.5 h-1.5 bg-accent rounded-full" animate={{ opacity: [0.3, 1, 0.3] }} transition={{ repeat: Infinity, duration: 1, delay: 0.4 }} />
+                    <motion.div
+                      className="w-1.5 h-1.5 bg-accent rounded-full"
+                      animate={{ opacity: [0.3, 1, 0.3] }}
+                      transition={{ repeat: Infinity, duration: 1, delay: 0 }}
+                    />
+                    <motion.div
+                      className="w-1.5 h-1.5 bg-accent rounded-full"
+                      animate={{ opacity: [0.3, 1, 0.3] }}
+                      transition={{ repeat: Infinity, duration: 1, delay: 0.2 }}
+                    />
+                    <motion.div
+                      className="w-1.5 h-1.5 bg-accent rounded-full"
+                      animate={{ opacity: [0.3, 1, 0.3] }}
+                      transition={{ repeat: Infinity, duration: 1, delay: 0.4 }}
+                    />
                   </div>
                 </div>
               )}

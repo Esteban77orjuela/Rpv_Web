@@ -1,7 +1,7 @@
 // Tarjeta de un evento del calendario
-import { motion } from "motion/react";
-import { Calendar, MapPin, Clock } from "lucide-react";
-import { ChurchEvent } from "@/types";
+import { motion } from 'motion/react';
+import { MapPin, Clock } from 'lucide-react';
+import { ChurchEvent } from '@/types';
 
 interface EventCardProps {
   event: ChurchEvent;
@@ -26,12 +26,16 @@ export function EventCard({ event, index }: EventCardProps) {
         />
         <div className="absolute top-4 left-4">
           <span className="bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-[2px] px-3 py-1.5 rounded-full">
-            {event.category || "Evento"}
+            {event.category || 'Evento'}
           </span>
         </div>
         <div className="absolute bottom-4 right-4 bg-background px-4 py-2 rounded-xl text-center shadow-2xl border border-border backdrop-blur-md">
-          <span className="block text-xs font-bold text-accent uppercase tracking-wider">{event.month}</span>
-          <span className="block text-2xl font-display font-black text-foreground leading-none">{event.date}</span>
+          <span className="block text-xs font-bold text-accent uppercase tracking-wider">
+            {event.month}
+          </span>
+          <span className="block text-2xl font-display font-black text-foreground leading-none">
+            {event.date}
+          </span>
         </div>
       </div>
       <div className="p-8 flex flex-col flex-grow">

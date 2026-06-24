@@ -5,7 +5,6 @@ import path from 'path';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-/// <reference types="vitest/config" />
 export default defineConfig({
   plugins: [
     react(),
@@ -21,41 +20,26 @@ export default defineConfig({
         background_color: '#0a0a0a',
         display: 'standalone',
         icons: [
-          {
-            src: 'pwa-192x192.svg',
-            sizes: '192x192',
-            type: 'image/svg+xml'
-          },
-          {
-            src: 'pwa-512x512.svg',
-            sizes: '512x512',
-            type: 'image/svg+xml'
-          }
-        ]
-      }
-    })
+          { src: 'pwa-192x192.svg', sizes: '192x192', type: 'image/svg+xml' },
+          { src: 'pwa-512x512.svg', sizes: '512x512', type: 'image/svg+xml' },
+        ],
+      },
+    }),
   ],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
     },
   },
-    build: {
-      rollupOptions: {
-        output: {
-          // Separa librerías grandes en archivos aparte para que carguen más rápido
-          manualChunks: {
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
           vendor: ['react', 'react-dom'],
           motion: ['motion'],
           router: ['react-router-dom'],
-        }
-      }
-    }
-  },
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: './src/test/setup.ts',
-    css: false,
+        },
+      },
+    },
   },
 });
